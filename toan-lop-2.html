@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tính nhẩm Toán lớp 2</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff8e7;--card:#fff;--ink:#2d2a4a;--mut:#6b6890;--pri:#ff7a45;--pri2:#e5602b;--ok:#2e9e5b;--bad:#e04848;--key:#eef1ff;--line:#e3e0f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1b30;--card:#2a2745;--ink:#f4f2ff;--mut:#b4b0d6;--pri:#ff8a57;--pri2:#ff9d73;--ok:#52c585;--bad:#ff7a7a;--key:#3a3660;--line:#47426f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1b30;--card:#2a2745;--ink:#f4f2ff;--mut:#b4b0d6;--pri:#ff8a57;--pri2:#ff9d73;--ok:#52c585;--bad:#ff7a7a;--key:#3a3660;--line:#47426f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:520px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 24px rgba(80,60,160,.12);border:2px solid var(--line)}
+h1{margin:0 0 6px;font-size:28px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 16px}
+.hide{display:none!important}
+ul.rules{padding-left:22px;line-height:1.7;font-size:17px;margin:12px 0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;color:var(--ink)}
+.big{display:block;width:100%;background:var(--pri);color:#fff;font-size:22px;font-weight:700;padding:14px;box-shadow:0 4px 0 var(--pri2)}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pri2)}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px;margin-bottom:8px}
+.timer{font-size:22px;color:var(--pri)}
+.timer.low{color:var(--bad)}
+.bar{height:12px;background:var(--key);border-radius:8px;overflow:hidden;margin-bottom:14px}
+#fill{height:100%;width:100%;background:var(--ok);transition:width 1s linear,background .3s}
+.tag{display:inline-block;background:var(--key);color:var(--mut);font-size:14px;padding:3px 12px;border-radius:12px;margin-bottom:8px}
+#q{font-size:36px;font-weight:800;text-align:center;min-height:110px;display:flex;align-items:center;justify-content:center;line-height:1.3;padding:4px}
+#q.word{font-size:21px;font-weight:600}
+#ans{font-size:40px;font-weight:800;text-align:center;height:64px;line-height:64px;border:3px dashed var(--line);border-radius:16px;margin:8px 0 12px;color:var(--pri)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{background:var(--key);font-size:26px;font-weight:700;padding:12px 0}
+.pad button:active{background:var(--line)}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.cmp button{background:var(--key);font-size:44px;font-weight:800;padding:14px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.skip{background:transparent;border:2px solid var(--line);font-size:17px;font-weight:600;padding:12px;color:var(--mut)}
+.ok{background:var(--ok);color:#fff;font-size:18px;font-weight:700;padding:12px}
+.score{font-size:76px;font-weight:900;text-align:center;color:var(--pri);line-height:1}
+.score small{font-size:28px;color:var(--mut)}
+.msg{text-align:center;font-size:22px;font-weight:700;margin:8px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--key);border-radius:14px;padding:10px;text-align:center;font-size:15px;color:var(--mut)}
+.stats b{display:block;font-size:26px;color:var(--ink)}
+.rev{max-height:260px;overflow-y:auto;border:2px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:14px}
+.rev div{padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rev div:last-child{border:0}
+.bad{color:var(--bad);font-weight:700}.good{color:var(--ok);font-weight:700}
+input.name{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card" id="home">
+  <h1>🧮 Tính nhẩm lớp 2</h1>
+  <p class="sub">Luyện tính nhanh, nhớ lâu!</p>
+  <input class="name" id="name" placeholder="Em tên là gì? (không bắt buộc)" maxlength="30">
+  <ul class="rules">
+    <li>Mỗi đề có <b>20 câu</b>, mỗi câu có <b>1 phút</b> để làm. Hết giờ sẽ tự chuyển sang câu tiếp theo.</li>
+    <li>Mỗi câu đúng được <b>5 điểm</b> (tối đa 100 điểm).</li>
+    <li>Câu nào chưa tính được, bấm <b>“Bỏ qua”</b> để làm sau.</li>
+    <li>Gồm: cộng trừ trong 100, bảng nhân chia 2–5, tìm x, so sánh, dãy số, toán có lời văn.</li>
+  </ul>
+  <button class="big" id="start">Bắt đầu làm bài 🚀</button>
+</div>
+
+<div class="card hide" id="game">
+  <div class="top"><span id="prog">Câu 1/20</span><span class="timer" id="time">⏱ 60</span></div>
+  <div class="bar"><div id="fill"></div></div>
+  <span class="tag" id="tag"></span>
+  <div id="q"></div>
+  <div id="numArea">
+    <div id="ans"></div>
+    <div class="pad" id="pad"></div>
+    <div class="row">
+      <button class="skip" id="skip">⏭ Bỏ qua</button>
+      <button class="ok" id="submit">Trả lời ✓</button>
+    </div>
+  </div>
+  <div id="cmpArea" class="hide">
+    <div class="cmp" id="cmpBtns"></div>
+    <button class="skip" id="skip2" style="width:100%">⏭ Bỏ qua</button>
+  </div>
+  <button class="skip" id="finish" style="width:100%;margin-top:10px;font-size:14px;padding:8px">Nộp bài sớm</button>
+</div>
+
+<div class="card hide" id="result">
+  <h1 id="rname">Kết quả</h1>
+  <div class="score"><span id="sc">0</span><small>/100</small></div>
+  <div class="msg" id="msg"></div>
+  <div class="stats">
+    <div><b id="sOk">0</b>câu đúng</div>
+    <div><b id="sBad">0</b>câu sai</div>
+    <div><b id="sSkip">0</b>câu bỏ qua</div>
+    <div><b id="sNone">0</b>hết giờ / chưa làm</div>
+  </div>
+  <div class="rev" id="rev"></div>
+  <button class="big" id="again">Làm đề mới 🔄</button>
+</div>
+
+</div>
+<script>
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[R(0,a.length-1)];
+const NAMES=["Lan","Nam","Mai","Bình","An","Hoa","Minh","Linh"];
+const gens={
+ addsub(){
+  if(Math.random()<.5){const a=R(11,89),b=R(5,99-a);return{t:"Cộng trong phạm vi 100",q:`${a} + ${b} = ?`,a:String(a+b)}}
+  const a=R(30,99),b=R(5,a-1);return{t:"Trừ trong phạm vi 100",q:`${a} − ${b} = ?`,a:String(a-b)}},
+ muldiv(){
+  const a=R(2,5),b=R(1,10);
+  if(Math.random()<.5)return{t:"Bảng nhân",q:`${a} × ${b} = ?`,a:String(a*b)};
+  return{t:"Bảng chia",q:`${a*b} : ${a} = ?`,a:String(b)}},
+ findx(){
+  const k=R(1,3);
+  if(k==1){const x=R(5,60),b=R(5,35);return{t:"Tìm x",q:`x + ${b} = ${x+b}`,a:String(x)}}
+  if(k==2){const x=R(10,70),b=R(5,x-1);return{t:"Tìm x",q:`x − ${b} = ${x-b}`,a:String(x)}}
+  const b=R(20,90),x=R(5,b-1);return{t:"Tìm x",q:`${b} − x = ${b-x}`,a:String(x)}},
+ cmp(){
+  const a=R(10,60),b=R(5,35),c=R(15,95);
+  const s=a+b;return{t:"So sánh: chọn dấu thích hợp",q:`${a} + ${b} ◯ ${c}`,a:s>c?">":s<c?"<":"=",cmp:1}},
+ word(){
+  const n=pick(NAMES),k=R(1,4);
+  if(k==1){const a=R(20,60),b=R(10,35);return{t:"Toán có lời văn",w:1,q:`${n} có ${a} cái kẹo, mẹ cho thêm ${b} cái. Hỏi ${n} có tất cả bao nhiêu cái kẹo?`,a:String(a+b)}}
+  if(k==2){const a=R(40,90),b=R(10,a-5);return{t:"Toán có lời văn",w:1,q:`Lớp em có ${a} quyển vở, đã dùng ${b} quyển. Hỏi còn lại bao nhiêu quyển vở?`,a:String(a-b)}}
+  if(k==3){const a=R(2,5),b=R(2,9);return{t:"Toán có lời văn",w:1,q:`Mỗi hộp có ${a} cái bút. Hỏi ${b} hộp như vậy có bao nhiêu cái bút?`,a:String(a*b)}}
+  const a=R(2,5),b=R(2,8);return{t:"Toán có lời văn",w:1,q:`Có ${a*b} quả cam chia đều cho ${a} bạn. Hỏi mỗi bạn được mấy quả cam?`,a:String(b)}},
+ seq(){
+  const st=pick([2,3,4,5,10]),up=Math.random()<.7;
+  let s=up?R(0,20):R(60,99);const arr=[];
+  for(let i=0;i<5;i++)arr.push(s+(up?1:-1)*st*i);
+  const ans=arr.pop();return{t:"Điền số tiếp theo",q:arr.join(", ")+", ?",a:String(ans)}}
+};
+const PLAN=["addsub","addsub","addsub","addsub","addsub","addsub","muldiv","muldiv","muldiv","muldiv","findx","findx","findx","cmp","cmp","cmp","word","word","seq","seq"];
+function makeTest(){
+  const seen=new Set(),out=[];
+  PLAN.forEach(k=>{let q,i=0;do{q=gens[k]();i++}while(seen.has(q.q)&&i<20);seen.add(q.q);out.push(q)});
+  for(let i=out.length-1;i>0;i--){const j=R(0,i);[out[i],out[j]]=[out[j],out[i]]}
+  return out;
+}
+const $=id=>document.getElementById(id);
+let T=[],st=[],cur=0,left=60,timer=null,input="",pname="";
+// st: 0 = chưa làm, 1 = đúng, 2 = sai, 3 = bỏ qua
+const TOTAL=60;
+function show(id){["home","game","result"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function buildPad(){
+  const p=$("pad");p.innerHTML="";
+  ["1","2","3","4","5","6","7","8","9","⌫","0","C"].forEach(k=>{
+    const b=document.createElement("button");b.textContent=k;b.onclick=()=>key(k);p.appendChild(b)});
+  const c=$("cmpBtns");c.innerHTML="";
+  [">","<","="].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>answer(k);c.appendChild(b)});
+}
+function key(k){
+  if(k==="⌫")input=input.slice(0,-1);else if(k==="C")input="";else if(input.length<3)input+=k;
+  $("ans").textContent=input;
+}
+function start(){
+  pname=$("name").value.trim();T=makeTest();st=T.map(()=>0);cur=0;left=TOTAL;
+  show("game");tick(true);
+  clearInterval(timer);timer=setInterval(tick,1000);render();
+}
+function tick(first){
+  if(first!==true)left--;
+  $("time").textContent="⏱ "+Math.max(left,0);
+  $("time").classList.toggle("low",left<=10);
+  const f=$("fill");f.style.width=Math.max(left,0)/TOTAL*100+"%";
+  f.style.background=left<=10?"var(--bad)":"var(--ok)";
+  if(left<=0)timeout();
+}
+function remaining(){return st.filter(s=>s===0||s===3).length}
+function next(){
+  // chuyển tới câu chưa làm kế tiếp (ưu tiên câu chưa gặp, rồi mới quay lại câu bỏ qua)
+  const n=T.length;
+  for(let pass=0;pass<2;pass++){
+    for(let i=1;i<=n;i++){
+      const j=(cur+i)%n;
+      if(pass==0?st[j]===0:st[j]===3){cur=j;return true}
+    }
+  }
+  return false;
+}
+function render(){
+  left=TOTAL;tick(true);clearInterval(timer);timer=setInterval(tick,1000);
+  const q=T[cur];input="";$("ans").textContent="";
+  $("tag").textContent=q.t;
+  const qe=$("q");qe.textContent=q.q;qe.classList.toggle("word",!!q.w);
+  $("numArea").classList.toggle("hide",!!q.cmp);
+  $("cmpArea").classList.toggle("hide",!q.cmp);
+  const done=st.filter(s=>s===1||s===2).length;
+  $("prog").textContent=`Câu ${cur+1}/20 · đã làm ${done}`;
+}
+function answer(v){
+  const q=T[cur];st[cur]=(v===q.a)?1:2;
+  if(remaining()===0||!next()){finish();return}
+  render();
+}
+function timeout(){
+  st[cur]=4;
+  if(remaining()===0||!next()){finish();return}
+  render();
+}
+function skip(){
+  st[cur]=3;
+  if(!next()){finish();return}
+  render();
+}
+function finish(){
+  clearInterval(timer);
+  const cnt=v=>st.filter(s=>s===v).length;
+  const ok=cnt(1),score=ok*5;
+  $("rname").textContent=pname?`Kết quả của ${pname}`:"Kết quả";
+  $("sc").textContent=score;$("sOk").textContent=ok;$("sBad").textContent=cnt(2);
+  $("sSkip").textContent=cnt(3);$("sNone").textContent=cnt(0)+cnt(4);
+  $("msg").textContent=score>=90?"🌟 Xuất sắc! Em tính nhẩm giỏi quá!":score>=70?"🎉 Giỏi lắm! Cố gắng thêm chút nữa nhé!":score>=50?"👍 Khá tốt! Em luyện tập thêm sẽ giỏi hơn!":"💪 Cố gắng lên! Luyện tập mỗi ngày em sẽ tiến bộ!";
+  const rev=$("rev");rev.innerHTML="";
+  T.forEach((q,i)=>{
+    const d=document.createElement("div");
+    const lab=["Chưa làm","✔ Đúng","✘ Sai","Bỏ qua","Hết giờ"][st[i]];
+    const cls=st[i]===1?"good":st[i]===2?"bad":"";
+    const s=document.createElement("span");s.className=cls;s.textContent=lab;
+    d.append(`${i+1}. ${q.w?"(Toán đố) ":""}${q.w?"":q.q.replace("?","")}`);
+    if(!q.w)d.append(document.createTextNode(`${q.a} → `));
+    else d.append(`Đáp án: ${q.a} → `);
+    d.append(s);rev.appendChild(d);
+  });
+  show("result");
+}
+$("start").onclick=start;$("again").onclick=()=>show("home");
+$("submit").onclick=()=>{if(input!=="")answer(input)};
+$("skip").onclick=skip;$("skip2").onclick=skip;
+$("finish").onclick=finish;
+document.addEventListener("keydown",e=>{
+  if($("game").classList.contains("hide"))return;
+  if(/^[0-9]$/.test(e.key))key(e.key);
+  else if(e.key==="Backspace")key("⌫");
+  else if(e.key==="Enter"&&input!=="")answer(input);
+  else if(!T[cur].cmp)return;
+  else if(">=<".includes(e.key))answer(e.key);
+});
+buildPad();
+</script>
+</body>
+</html>
